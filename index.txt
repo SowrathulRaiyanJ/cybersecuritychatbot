@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cyber Security Chatbot</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.chatbox {
+  width: 400px;
+  max-width: 95%;
+  background: #020617;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.header {
+  background: #020617;
+  color: #38bdf8;
+  padding: 14px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  border-bottom: 1px solid #1e293b;
+}
+
+.messages {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+.msg {
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  max-width: 90%;
+  line-height: 1.4;
+}
+
+.user {
+  background: #2563eb;
+  color: white;
+  align-self: flex-end;
+}
+
+.bot {
+  background: #020617;
+  color: #e5e7eb;
+  border: 1px solid #1e293b;
+  align-self: flex-start;
+}
+
+.input-area {
+  display: flex;
+  border-top: 1px solid #1e293b;
+}
+
+input {
+  flex: 1;
+  padding: 12px;
+  background: #020617;
+  color: white;
+  border: none;
+  outline: none;
+}
+
+button {
+  background: #38bdf8;
+  border: none;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chatbox">
+  <div class="header">🔐 Cyber Security Assistant</div>
+  <div class="messages" id="chat"></div>
+
+  <div class="input-area">
+    <input id="userInput" placeholder="Ask about cyber security..." 
+           onkeydown="if(event.key==='Enter') sendMessage()">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+const chat = document.getElementById("chat");
+
+function addMessage(text, sender) {
+  const msg = document.createElement("div");
+  msg.className = `msg ${sender}`;
+  msg.innerText = text;
+  chat.appendChild(msg);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function sendMessage() {
+  const input = document.getElementById("userInput");
+  const userText = input.value.trim().toLowerCase();
+  if (!userText) return;
+
+  addMessage(input.value, "user");
+  input.value = "";
+
+  setTimeout(() => {
+    addMessage(getBotReply(userText), "bot");
+  }, 400);
+}
+
+function getBotReply(text) {
+
+  // Greetings
+  if (text.includes("hello") || text.includes("hi"))
+    return "Hello 👋 I’m your Cyber Security Assistant. Ask me about online safety, hacking, malware, phishing, firewalls, SIEM, SOC, and more.";
+
+  if (text.includes("cyber security"))
+    return "Cyber security is the practice of protecting systems, networks, and data from cyber attacks like hacking, malware, and data theft.";
+
+  // Non-Tech / Awareness
+  if (text.includes("prevent hacking") || text.includes("avoid hacking"))
+    return "To prevent hacking: use strong unique passwords, enable 2FA, keep software updated, avoid suspicious links, and never share OTPs.";
+
+  if (text.includes("account hacked") || text.includes("my account hacked"))
+    return "If your account is hacked: change password immediately, log out from all devices, enable 2FA, report to the platform, and scan for malware.";
+
+  if (text.includes("phone hacked"))
+    return "Signs of a hacked phone include unusual battery drain, unknown apps, overheating, or suspicious pop-ups. Reset the phone and update software.";
+
+  if (text.includes("social media safety"))
+    return "To stay safe on social media: keep profiles private, avoid unknown links, enable 2FA, and don’t share personal information.";
+
+  if (text.includes("public wifi"))
+    return "Public Wi-Fi is risky. Avoid sensitive transactions on it. Use a VPN and keep your firewall enabled.";
+
+  if (text.includes("online banking") || text.includes("upi safety"))
+    return "Protect your banking apps: use strong passwords, enable 2FA, avoid public Wi-Fi, and never share OTPs.";
+
+  if (text.includes("suspicious email") || text.includes("phishing email"))
+    return "Do not click links in suspicious emails. Verify sender, check URLs, and report phishing attempts.";
+
+  if (text.includes("stay safe online"))
+    return "Stay safe online: avoid suspicious links, enable 2FA, update software, use VPN on public networks, and don’t share sensitive info.";
+
+  // Malware / Hacking
+  if (text.includes("malware"))
+    return "Malware is malicious software designed to damage, steal data, or gain unauthorized access. Examples: virus, worm, trojan, ransomware.";
+
+  if (text.includes("ransomware"))
+    return "Ransomware encrypts your files and demands payment to unlock them. Always keep backups and avoid unknown links.";
+
+  if (text.includes("virus"))
+    return "A computer virus attaches itself to files and spreads when executed, causing damage or data loss.";
+
+  if (text.includes("trojan"))
+    return "A Trojan looks harmless but hides malware that can steal data or control your system.";
+
+  if (text.includes("worm"))
+    return "A worm spreads automatically across networks, often without user interaction.";
+
+  // Attacks / Threats
+  if (text.includes("phishing"))
+    return "Phishing tricks users into revealing sensitive data using fake emails, messages, or websites.";
+
+  if (text.includes("brute force"))
+    return "Brute force attacks try many password combinations until one works. Use strong, unique passwords to prevent it.";
+
+  if (text.includes("ddos"))
+    return "DDoS attacks flood a system with traffic to make it unavailable. Mitigation requires firewalls, load balancers, and monitoring.";
+
+  if (text.includes("man in the middle"))
+    return "Man-in-the-middle attacks intercept communication between two parties. Always use encrypted channels (HTTPS, VPN).";
+
+  if (text.includes("sql injection"))
+    return "SQL Injection is when attackers insert malicious SQL queries into input fields to access or modify database data.";
+
+  if (text.includes("xss") || text.includes("cross-site scripting"))
+    return "XSS allows attackers to inject malicious scripts into websites viewed by users.";
+
+  if (text.includes("zero-day"))
+    return "Zero-day vulnerability is a software flaw unknown to the vendor. Attackers can exploit it before it’s patched.";
+
+  // Technical Concepts
+  if (text.includes("firewall"))
+    return "A firewall monitors and controls network traffic based on security rules. It acts as a barrier between trusted and untrusted networks.";
+
+  if (text.includes("vpn"))
+    return "VPN encrypts your internet traffic and hides your IP address, protecting your online activity on public networks.";
+
+  if (text.includes("2fa") || text.includes("two-factor"))
+    return "Two-Factor Authentication adds an extra verification step to login, such as OTP or authenticator apps.";
+
+  if (text.includes("encryption"))
+    return "Encryption converts data into unreadable form to prevent unauthorized access.";
+
+  if (text.includes("hashing"))
+    return "Hashing converts data into fixed-length codes for integrity verification, often used for passwords.";
+
+  if (text.includes("authentication") && text.includes("authorization"))
+    return "Authentication verifies identity, authorization defines access permissions.";
+
+  if (text.includes("siem"))
+    return "SIEM (Security Information and Event Management) collects and analyzes logs to detect security threats in real time.";
+
+  if (text.includes("soc"))
+    return "SOC (Security Operations Center) monitors and responds to cyber threats 24/7.";
+
+  if (text.includes("incident response"))
+    return "Incident response is a structured approach to detect, investigate, and recover from security incidents.";
+
+  if (text.includes("owasp"))
+    return "OWASP Top 10 is a list of the most critical web application security risks, including SQLi, XSS, and CSRF.";
+
+  if (text.includes("ethical hacking"))
+    return "Ethical hacking is authorized testing of systems to find vulnerabilities before attackers exploit them.";
+
+  // Default
+  return "I couldn’t understand that clearly 🤔. Try asking about phishing, malware, hacking, passwords, firewalls, SIEM, SOC, online safety, VPN, or OWASP Top 10.";
+}
+
+// Initial greeting
+addMessage(
+  "Hi! 👋 I’m your Cyber Security Assistant. I can help beginners and professionals with cybersecurity questions!",
+  "bot"
+);
+
+</script>
+</body>
+</html>
